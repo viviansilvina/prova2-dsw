@@ -3,7 +3,7 @@ from django.core.validators import FileExtensionValidator, MinLengthValidator, R
 from django.db import models
 
 # Tire o # da linha abaixo depois de criar as funções no validators.py:
-# from .validators import validar_minimo_palavras, validar_tamanho_arquivo
+from .validators import validar_tamanho_arquivo
 
 
 class Projeto(models.Model):
@@ -28,6 +28,7 @@ class Projeto(models.Model):
         null=True,
         editable=False,
     )
+    banner = models.ImageField(upload_to='banners/', blank=True, validators=[validar_tamanho_arquivo, FileExtensionValidator(['jpg', 'png', 'jpeg'])])
 
     class Meta:
         ordering = ["titulo"]
@@ -55,3 +56,11 @@ class Integrante(models.Model):
 
     def __str__(self):
         return self.nome
+
+class Regra(models.Model):
+    titulo = models.CharField("titulo", validators=[MinLengthValidator(10)])
+    resumo = models.CharField()
+    matricula = models.BigIntegerField(validators=[RegexValidator("[0-9]{14}", "A matrícula deve ter exatamente 14 dígitos.")])
+
+    def __str__(self):
+        return self.titulo

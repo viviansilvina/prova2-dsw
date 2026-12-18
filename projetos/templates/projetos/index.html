@@ -8,16 +8,17 @@
         <h1>Projetos inscritos</h1>
         <p class="descricao">Conheça os projetos desenvolvidos pelos estudantes do campus. Para inscrever o seu projeto, entre com a sua conta.</p>
     </header>
-
+            
     <div class="grade">
-        {% for projeto in projetos %}
-            <article class="card">
-                <!--
-                    Banner do projeto: exibir a imagem cadastrada (com o título no alt).
-                    Quando o projeto não tiver banner, manter o bloco abaixo.
-                -->
-                <div class="banner sem-imagem">Projeto sem banner</div>
-
+        
+        {% for projeto in object_list %}
+            <article class="card" >          
+                {% if projeto.banner %}
+                <img src="{{ projeto.banner.url }}" alt="{projeto.titulo}">
+                {% else %}
+                    <div class="banner sem-imagem">{{projeto.titulo}}</div>
+                {% endif %}
+                
                 <h3>{{ projeto.titulo }}</h3>
                 <dl>
                     <dt>Área</dt>

@@ -4,17 +4,17 @@
 
 {% block content %}
     <nav class="trilha"><a href="{% url 'projetos:index' %}">Projetos</a> / {{ object.titulo }}</nav>
-
+    
     <header class="topo">
         <span class="sobretitulo">Exclusão</span>
         <h1>Excluir projeto</h1>
         <p class="descricao">Tem certeza de que deseja excluir o projeto <strong>{{ object.titulo }}</strong> e os seus integrantes? Esta ação não pode ser desfeita.</p>
     </header>
 
-    <form method="post">
-        <div class="acoes">
-            <button class="botao perigo" type="submit">Confirmar exclusão</button>
-            <a class="botao secundario" href="{% url 'projetos:detalhe' object.pk %}">Cancelar</a>
-        </div>
+    <form method="post">{% csrf_token %}
+    <p>Are you sure you want to delete "{{ object }}"?</p>
+    {{ form }}
+        <input class="botao perigo" type="submit" value="Confirmar exclusão">
+        <a class="botao secundario" href="{% url 'projetos:detalhe' object.pk %}">Cancelar</a>
     </form>
 {% endblock %}

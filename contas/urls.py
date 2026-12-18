@@ -3,3 +3,6 @@ from django.urls import path
 
 # Tire o # da linha abaixo depois de criar a SignUpView:
 # from .views import SignUpView
+urlpatterns = [
+    
+]

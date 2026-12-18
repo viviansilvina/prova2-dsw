@@ -3,8 +3,8 @@ Nome:
 Parte B - Questões objetivas
 Escreva só a letra da resposta depois de cada número.
 
-1:
-2:
+1: não muda pq já estavam salvos, e os validadores são pra validar mais na hr de atualizar, salvar, aí as coisas que já haviam no banco antes n mudam
+2: ele evita ataques de dominios não autorizados, por isso que se for retirado ele não é aceito, pq o django precisa saber que é um dominio de confiança
 3:
-4:
+4: pq ele precisa de uma confirmação e as cbvs do django requerem essa confirmação
 5:

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Integrante, Projeto
+from .models import Integrante, Projeto, Regra
 
 
 class IntegranteInline(admin.TabularInline):
@@ -20,3 +20,5 @@ class ProjetoAdmin(admin.ModelAdmin):
 class IntegranteAdmin(admin.ModelAdmin):
     list_display = ["nome", "matricula", "projeto"]
     search_fields = ["nome", "matricula"]
+
+admin.site.register(Regra)
